@@ -139,6 +139,7 @@ paths:
 
   /v1/schedulers/orders/activate-collected-orders:
     post:
+      security: []
       summary: activate collected orders
       description: Activates all orders that have been in COLLECTED status longer than the configured interval.
       tags:
@@ -156,6 +157,7 @@ paths:
 
   /v1/schedulers/orders/cancel-expired-make-down-payment-orders:
     post:
+      security: []
       summary: cancel expired make-down-payment orders
       description: Cancels all orders that have exceeded the down payment window.
       tags:
@@ -173,6 +175,7 @@ paths:
 
   /v1/schedulers/orders/cancel-expired-to-update-orders:
     post:
+      security: []
       summary: cancel expired to-update orders
       description: Cancels all orders that have exceeded the document update window.
       tags:
@@ -190,6 +193,7 @@ paths:
 
   /v1/schedulers/orders/expire-draft-orders:
     post:
+      security: []
       summary: expire draft orders
       description: Soft-deletes all orders that have been in DRAFT status longer than the configured interval.
       tags:
@@ -207,6 +211,7 @@ paths:
 
   /v1/schedulers/orders/send-draft-reminders:
     post:
+      security: []
       summary: send draft order reminders
       description: Sends reminder notifications for orders that have been in DRAFT status approaching expiry.
       tags:
@@ -224,6 +229,7 @@ paths:
 
   /v1/schedulers/orders/send-to-update-reminders:
     post:
+      security: []
       summary: send to-update order reminders
       description: Sends reminder notifications for orders awaiting document updates.
       tags:
@@ -241,6 +247,7 @@ paths:
 
   /v1/schedulers/orders/send-down-payment-reminders:
     post:
+      security: []
       summary: send down-payment reminders
       description: Sends reminder notifications for orders with an upcoming or overdue down payment.
       tags:
@@ -258,6 +265,7 @@ paths:
 
   /v1/schedulers/guarantors/verification-checker:
     post:
+      security: []
       summary: flag processing orders without guarantor submission
       description: Transitions PROCESSING order details to TO_UPDATE when the guarantor has not submitted their information within the configured interval (default 24h).
       tags:
