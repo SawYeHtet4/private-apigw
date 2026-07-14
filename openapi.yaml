@@ -1,0 +1,333 @@
+openapi: 3.0.1
+info:
+  title: "{{APIGW_APP_NAME}}"
+  description: Better private API documentation in OpenAPI 3.0.1 specification.
+  version: 1.0.0
+security:
+  - IAMAuth: []
+paths:
+  /v1/cognito/pre-signup:
+    post:
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UserCallbackRequest"
+      responses:
+        default:
+          description: Default response for POST /api/v1/cognito/pre-signup
+      x-amazon-apigateway-integration:
+        payloadFormatVersion: "1.0"
+        connectionId: "{{CONNECTION_ID}}"
+        type: http_proxy
+        httpMethod: POST
+        uri: "{{USER_URL}}"
+        connectionType: VPC_LINK
+
+  /v1/cognito/post-confirmation:
+    post:
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UserCallbackRequest"
+      responses:
+        default:
+          description: Default response for POST /api/v1/cognito/post-confirmation
+      x-amazon-apigateway-integration:
+        payloadFormatVersion: "1.0"
+        connectionId: "{{CONNECTION_ID}}"
+        type: http_proxy
+        httpMethod: POST
+        uri: "{{USER_URL}}"
+        connectionType: VPC_LINK
+
+  /v1/cognito/pre-auth:
+    post:
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UserCallbackRequest"
+      responses:
+        default:
+          description: Default response for POST /api/v1/cognito/pre-auth
+      x-amazon-apigateway-integration:
+        payloadFormatVersion: "1.0"
+        connectionId: "{{CONNECTION_ID}}"
+        type: http_proxy
+        httpMethod: POST
+        uri: "{{USER_URL}}"
+        connectionType: VPC_LINK
+
+  /v1/cognito/post-auth:
+    post:
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UserCallbackRequest"
+      responses:
+        default:
+          description: Default response for POST /api/v1/cognito/post-auth
+      x-amazon-apigateway-integration:
+        payloadFormatVersion: "1.0"
+        connectionId: "{{CONNECTION_ID}}"
+        type: http_proxy
+        httpMethod: POST
+        uri: "{{USER_URL}}"
+        connectionType: VPC_LINK
+
+  /v1/auth/context:
+    get:
+      summary: Resolve full auth context for a user-tenant pair
+      description: Called by the custom authorizer Lambda. Returns user identity, active session, and resolved permissions in a single call. Returns 401 for any unauthorized state.
+      parameters:
+        - name: sub
+          in: query
+          required: true
+          schema:
+            type: string
+        - name: tenant_id
+          in: query
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        default:
+          description: Default response for GET /v1/auth/context
+      x-amazon-apigateway-integration:
+        payloadFormatVersion: "1.0"
+        connectionId: "{{CONNECTION_ID}}"
+        type: http_proxy
+        httpMethod: GET
+        uri: "{{USER_URL}}"
+        connectionType: VPC_LINK
+
+  /v1/sessions:
+    get:
+      summary: Get active session for a user-tenant pair
+      description: Returns the active session record for a given user and tenant.
+      parameters:
+        - name: user_id
+          in: query
+          required: true
+          schema:
+            type: string
+            format: uuid
+        - name: tenant_id
+          in: query
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        default:
+          description: Default response for GET /v1/sessions
+      x-amazon-apigateway-integration:
+        payloadFormatVersion: "1.0"
+        connectionId: "{{CONNECTION_ID}}"
+        type: http_proxy
+        httpMethod: GET
+        uri: "{{USER_URL}}"
+        connectionType: VPC_LINK
+
+  /v1/schedulers/orders/activate-collected-orders:
+    post:
+      summary: activate collected orders
+      description: Activates all orders that have been in COLLECTED status longer than the configured interval.
+      tags:
+        - orders
+      responses:
+        default:
+          description: Default response
+      x-amazon-apigateway-integration:
+        payloadFormatVersion: "1.0"
+        connectionId: "{{CONNECTION_ID}}"
+        type: http_proxy
+        httpMethod: POST
+        uri: "{{ORDER_URL}}"
+        connectionType: VPC_LINK
+
+  /v1/schedulers/orders/cancel-expired-make-down-payment-orders:
+    post:
+      summary: cancel expired make-down-payment orders
+      description: Cancels all orders that have exceeded the down payment window.
+      tags:
+        - orders
+      responses:
+        default:
+          description: Default response
+      x-amazon-apigateway-integration:
+        payloadFormatVersion: "1.0"
+        connectionId: "{{CONNECTION_ID}}"
+        type: http_proxy
+        httpMethod: POST
+        uri: "{{ORDER_URL}}"
+        connectionType: VPC_LINK
+
+  /v1/schedulers/orders/cancel-expired-to-update-orders:
+    post:
+      summary: cancel expired to-update orders
+      description: Cancels all orders that have exceeded the document update window.
+      tags:
+        - orders
+      responses:
+        default:
+          description: Default response
+      x-amazon-apigateway-integration:
+        payloadFormatVersion: "1.0"
+        connectionId: "{{CONNECTION_ID}}"
+        type: http_proxy
+        httpMethod: POST
+        uri: "{{ORDER_URL}}"
+        connectionType: VPC_LINK
+
+  /v1/schedulers/orders/expire-draft-orders:
+    post:
+      summary: expire draft orders
+      description: Soft-deletes all orders that have been in DRAFT status longer than the configured interval.
+      tags:
+        - orders
+      responses:
+        default:
+          description: Default response
+      x-amazon-apigateway-integration:
+        payloadFormatVersion: "1.0"
+        connectionId: "{{CONNECTION_ID}}"
+        type: http_proxy
+        httpMethod: POST
+        uri: "{{ORDER_URL}}"
+        connectionType: VPC_LINK
+
+  /v1/schedulers/orders/send-draft-reminders:
+    post:
+      summary: send draft order reminders
+      description: Sends reminder notifications for orders that have been in DRAFT status approaching expiry.
+      tags:
+        - orders
+      responses:
+        default:
+          description: Default response
+      x-amazon-apigateway-integration:
+        payloadFormatVersion: "1.0"
+        connectionId: "{{CONNECTION_ID}}"
+        type: http_proxy
+        httpMethod: POST
+        uri: "{{ORDER_URL}}"
+        connectionType: VPC_LINK
+
+  /v1/schedulers/orders/send-to-update-reminders:
+    post:
+      summary: send to-update order reminders
+      description: Sends reminder notifications for orders awaiting document updates.
+      tags:
+        - orders
+      responses:
+        default:
+          description: Default response
+      x-amazon-apigateway-integration:
+        payloadFormatVersion: "1.0"
+        connectionId: "{{CONNECTION_ID}}"
+        type: http_proxy
+        httpMethod: POST
+        uri: "{{ORDER_URL}}"
+        connectionType: VPC_LINK
+
+  /v1/schedulers/orders/send-down-payment-reminders:
+    post:
+      summary: send down-payment reminders
+      description: Sends reminder notifications for orders with an upcoming or overdue down payment.
+      tags:
+        - orders
+      responses:
+        default:
+          description: Default response
+      x-amazon-apigateway-integration:
+        payloadFormatVersion: "1.0"
+        connectionId: "{{CONNECTION_ID}}"
+        type: http_proxy
+        httpMethod: POST
+        uri: "{{ORDER_URL}}"
+        connectionType: VPC_LINK
+
+  /v1/schedulers/guarantors/verification-checker:
+    post:
+      summary: flag processing orders without guarantor submission
+      description: Transitions PROCESSING order details to TO_UPDATE when the guarantor has not submitted their information within the configured interval (default 24h).
+      tags:
+        - orders
+      responses:
+        default:
+          description: Default response
+      x-amazon-apigateway-integration:
+        payloadFormatVersion: "1.0"
+        connectionId: "{{CONNECTION_ID}}"
+        type: http_proxy
+        httpMethod: POST
+        uri: "{{ORDER_URL}}"
+        connectionType: VPC_LINK
+
+  /:
+    get:
+      summary: service welcome route
+      description: Returns service welcome message.
+      tags:
+        - test
+      responses:
+        default:
+          description: Default response
+      x-amazon-apigateway-integration:
+        payloadFormatVersion: "1.0"
+        connectionId: "{{CONNECTION_ID}}"
+        type: http_proxy
+        httpMethod: GET
+        uri: "{{USER_URL}}"
+        connectionType: VPC_LINK
+
+  /v1/test/all:
+    get:
+      summary: test all route
+      description: Returns fixed success response for route testing.
+      tags:
+        - test
+      responses:
+        default:
+          description: Default response
+      x-amazon-apigateway-integration:
+        payloadFormatVersion: "1.0"
+        connectionId: "{{CONNECTION_ID}}"
+        type: http_proxy
+        httpMethod: GET
+        uri: "{{USER_URL}}"
+        connectionType: VPC_LINK
+
+components:
+  securitySchemes:
+    IAMAuth:
+      type: apiKey
+      name: Authorization
+      in: header
+      x-amazon-apigateway-authtype: awsSigv4
+  schemas:
+    UserCallbackRequest:
+      type: object
+      properties:
+        triggerSource:
+          type: string
+        userName:
+          type: string
+        request:
+          type: object
+          additionalProperties: true
+        response:
+          type: object
+          additionalProperties: true
+      additionalProperties: true
+
+x-amazon-apigateway-importexport-version: "1.0"

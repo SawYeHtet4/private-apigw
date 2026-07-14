@@ -1,0 +1,16 @@
+UserCallbackRequest:
+  content:
+    application/json:
+      schema:
+        type: object
+        properties:
+          triggerSource:
+            type: string
+          userName:
+            type: string
+          request:
+            type: object
+            additionalProperties: true
+          response:
+            type: object
+            additionalProperties: true

@@ -1,0 +1,63 @@
+SuccessOption:
+  description: successful response
+  content:
+    application/json:
+      schema:
+        type: object
+  headers:
+    Access-Control-Allow-Origin:
+      $ref: "headers.yaml#/Access-Control-Allow-Origin"
+    Access-Control-Allow-Methods:
+      $ref: "headers.yaml#/Access-Control-Allow-Methods"
+    Access-Control-Allow-Headers:
+      $ref: "headers.yaml#/Access-Control-Allow-Headers"
+
+StatusBadRequest:
+  description: Bad request
+  headers:
+    Access-Control-Allow-Origin:
+      $ref: "headers.yaml#/Access-Control-Allow-Origin"
+    Access-Control-Allow-Methods:
+      $ref: "headers.yaml#/Access-Control-Allow-Methods"
+    Access-Control-Allow-Headers:
+      $ref: "headers.yaml#/Access-Control-Allow-Headers"
+
+StatusUnprocessableEntity:
+  description: Unprocessable entity
+  headers:
+    Access-Control-Allow-Origin:
+      $ref: "headers.yaml#/Access-Control-Allow-Origin"
+    Access-Control-Allow-Methods:
+      $ref: "headers.yaml#/Access-Control-Allow-Methods"
+    Access-Control-Allow-Headers:
+      $ref: "headers.yaml#/Access-Control-Allow-Headers"
+
+StatusTooManyRequests:
+  description: Too many requests
+  headers:
+    Access-Control-Allow-Origin:
+      $ref: "headers.yaml#/Access-Control-Allow-Origin"
+    Access-Control-Allow-Methods:
+      $ref: "headers.yaml#/Access-Control-Allow-Methods"
+    Access-Control-Allow-Headers:
+      $ref: "headers.yaml#/Access-Control-Allow-Headers"
+
+StatusInternalServerError:
+  description: Internal server error
+  headers:
+    Access-Control-Allow-Origin:
+      $ref: "headers.yaml#/Access-Control-Allow-Origin"
+    Access-Control-Allow-Methods:
+      $ref: "headers.yaml#/Access-Control-Allow-Methods"
+    Access-Control-Allow-Headers:
+      $ref: "headers.yaml#/Access-Control-Allow-Headers"
+
+StatusServiceUnavailable:
+  description: Service unavailable
+  headers:
+    Access-Control-Allow-Origin:
+      $ref: "headers.yaml#/Access-Control-Allow-Origin"
+    Access-Control-Allow-Methods:
+      $ref: "headers.yaml#/Access-Control-Allow-Methods"
+    Access-Control-Allow-Headers:
+      $ref: "headers.yaml#/Access-Control-Allow-Headers"
