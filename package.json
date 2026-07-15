@@ -4,10 +4,15 @@
   "description": "Private API Gateway definitions for Better service-to-service user routes.",
   "private": true,
   "scripts": {
+    "afk-agents": "npx tsx .sandcastle/main.mts",
     "typecheck": "node --check test/scheduler-auth.test.js",
     "test": "node test/scheduler-auth.test.js"
   },
   "dependencies": {
-    "js-yaml": "^5.2.1"
+    "js-yaml": "^5.2.1",
+    "zod": "^4.4.3"
+  },
+  "devDependencies": {
+    "@ai-hero/sandcastle": "^0.12.0"
   }
 }
