@@ -1,0 +1,13 @@
+{
+  "name": "better-private-apigateway",
+  "version": "1.0.0",
+  "description": "Private API Gateway definitions for Better service-to-service user routes.",
+  "private": true,
+  "scripts": {
+    "typecheck": "node --check test/scheduler-auth.test.js",
+    "test": "node test/scheduler-auth.test.js"
+  },
+  "dependencies": {
+    "js-yaml": "^5.2.1"
+  }
+}
